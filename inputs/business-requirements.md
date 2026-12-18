@@ -169,16 +169,15 @@ even one you are not sure the data has. Phase 0 checks that.
 **Dimensions**
 - Country
 - Month
-- Sales rep
 
-**Result grain:** one row per country, month and sales rep
+**Result grain:** one row per country and month
 (Use the same dimensions you listed above.)
 
 Both metrics, M01 and M02, are broken down by every dimension above.
 
 **Expected columns:** one per dimension, plus `net_sales` and `order_count`.
 
-**Example row:** country: Country A, month: 2026-03, sales_rep: Sales Rep A, net_sales: 1250.00, order_count: 4
+**Example row:** country: Country A, month: 2026-03, net_sales: 1250.00, order_count: 4
 (One row with invented numbers, just to show the shape. Each column and its value, in
 the order of Expected columns, like `column: value, column: value`. Write a month as
 2026-03.)
