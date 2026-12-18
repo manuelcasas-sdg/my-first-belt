@@ -33,17 +33,12 @@ not.
 
 ## 2 BUSINESS CONTEXT: [WRITE]
 
-*What this answers: why it is done, the business problem and the decision it supports.*
-
-### What business problem does this project solve?
-
-Hint: answer three things in two or three sentences, using Laura's message. Who needs
-this. What they do today instead. What decision they will take with the result.
-
-This is context. Use Laura's words: you do not need to turn "a couple of days" into a
-number.
-
-___
+Laura Méndez, Commercial Director, reviews monthly sales but currently does not know
+which countries are growing and which are not. She asks someone to pull the numbers
+into a spreadsheet, which takes a couple of days, instead of seeing the trend directly.
+She needs net sales and order counts by country and month to identify sales trends and
+decide where attention is needed. She would also like to see the figures by sales rep
+if possible.
 
 ---
 
@@ -128,8 +123,8 @@ in the data? Look at the order statuses you found in step 2 of the README.
 - Action on fail: Fail
 
 **B02**
-- Business rule: ___
-- How to check it: ___
+- Business rule: Orders with status cancelled are excluded from both metrics
+- How to check it: No cancelled order contributes to net_sales or order_count
 - Action on fail: Fail
 
 ---
@@ -158,8 +153,8 @@ The business definition says what it is in a few words. Do not repeat the metric
 
 **M02**
 - Metric name: Net sales
-- Business definition: ___
-- Formula: ___
+- Business definition: Sales after discounts
+- Formula: For each order line, quantity times unit price times (1 minus the discount). Then add up all the lines
 
 ### 6.2 Required analysis dimensions: [COMPLETE]
 
@@ -172,18 +167,18 @@ Hint: list every dimension Laura asks for in her message. All of them, one per l
 even one you are not sure the data has. Phase 0 checks that.
 
 **Dimensions**
-- ___
-- ___
-- ___
+- Country
+- Month
+- Sales rep
 
-**Result grain:** one row per ___
+**Result grain:** one row per country, month and sales rep
 (Use the same dimensions you listed above.)
 
 Both metrics, M01 and M02, are broken down by every dimension above.
 
 **Expected columns:** one per dimension, plus `net_sales` and `order_count`.
 
-**Example row:** ___
+**Example row:** country: Country A, month: 2026-03, sales_rep: Sales Rep A, net_sales: 1250.00, order_count: 4
 (One row with invented numbers, just to show the shape. Each column and its value, in
 the order of Expected columns, like `column: value, column: value`. Write a month as
 2026-03.)
@@ -200,14 +195,14 @@ Tick each box when that section is done: change `[ ]` to `[x]`. Then run
 `/phase-0-discovery`. Phase 0 does not pass while a box is unticked.
 
 - [x] **Section 1**: project basics completed
-- [ ] **Section 2**: business context explained
+- [x] **Section 2**: business context explained
 - [x] **Section 3**: source tables and relationships documented
 - [x] **Section 4**: sensitive data stated
 - [x] **Section 5.1**: source quality rules
 - [x] **Section 5.2**: reconciliation rule
-- [ ] **Section 5.3**: B02 added
-- [ ] **Section 6.1**: M02 added with its formula
-- [ ] **Section 6.2**: dimensions, grain and example row filled in
+- [x] **Section 5.3**: B02 added
+- [x] **Section 6.1**: M02 added with its formula
+- [x] **Section 6.2**: dimensions, grain and example row filled in
 
 ### Project success criteria: [GIVEN]
 
