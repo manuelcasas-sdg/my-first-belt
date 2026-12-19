@@ -2,25 +2,25 @@
 
 ## Identity
 
-- BELT name:
-- Owner (the person who built and runs this BELT):
-- Requester (who asked for it):
-- Domain:
+- BELT name: Monthly net sales by country
+- Owner (the person who built and runs this BELT): The person running this exercise
+- Requester (who asked for it): Laura Méndez, Commercial Director
+- Domain: Commercial sales reporting
 - Technology profile: DuckDB, local
 - Status: training exercise
-- Last updated:
+- Last updated: 2026-12-18
 
 ## What it automates
 
-- Manual process replaced:
-- Who benefits:
-- When to use it:
+- Manual process replaced: Pulling monthly net sales and order counts by country into a spreadsheet
+- Who benefits: Laura Méndez, Commercial Director
+- When to use it: When reviewing monthly country sales trends in the local sales database
 
 ## Inputs and outputs
 
-- Inputs required:
-- Output produced:
-- Prerequisites:
+- Inputs required: `inputs/sales.duckdb`, including `orders`, `order_lines`, and `customers`
+- Output produced: `mart_net_sales` table with country, month, net_sales, and order_count
+- Prerequisites: DuckDB; a complete business requirements contract; permission to run `src/model.sql` and `src/tests.sql`
 
 ## Where this BELT does not apply
 
@@ -41,14 +41,13 @@ write it.
 
 ## Quality and evidence
 
-- Checks passed:
-- Reference run:
-- Where it went wrong: one line per failure in the runs, and whether the fault was in
-  the requirement, the dev-spec, the SQL or the rules.
+- Checks passed: CHK01-CHK11, with every check PASS
+- Reference run: `.runtime/runs/20261218_113532`
+- Where it went wrong: No failed gates or FAIL checks were recorded in the run folders.
 
 ## Limitations
 
-- Known limitations:
+- Known limitations: Country-and-month grain only; no sales-rep breakdown; cancelled orders excluded; products and external scheduling not covered; local DuckDB exercise data only
 - Maturity: training exercise, not for production
 
 ## Note

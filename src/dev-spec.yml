@@ -1,0 +1,82 @@
+belt: my-first-belt
+requirement: inputs/business-requirements.md
+run_id: 20261218_111519
+generated: 2026-12-18
+
+tables:
+  - name: mart_net_sales
+    layer: marts
+    materialization: table
+    grain: [country, month]
+    description: Net sales and order count by country and month.
+    implements: [B01, B02, M01, M02]
+    sources:
+      - orders
+      - order_lines
+      - customers
+    filters:
+      - id: B02
+        rule: exclude orders with status 'cancelled'
+    columns:
+      - name: country
+        type: VARCHAR
+        source: customers.country
+        implements: [grain]
+      - name: month
+        type: VARCHAR
+        source: orders.order_date
+        implements: [grain]
+        formula: the year and month of orders.order_date, written YYYY-MM
+      - name: net_sales
+        type: DECIMAL(12,2)
+        source: order_lines.qty, order_lines.unit_price, order_lines.discount_pct
+        implements: [B01, B02, M02]
+        formula: sum(order_lines.qty * order_lines.unit_price * (1 - order_lines.discount_pct))
+      - name: order_count
+        type: INTEGER
+        source: orders.order_id
+        implements: [B02, M01]
+        formula: count(distinct orders.order_id)
+    acceptance_checks:
+      - id: CHK01
+        verifies: [grain]
+        rule: the pair (country, month) is unique
+      - id: CHK02
+        verifies: [grain]
+        rule: country and month are never null
+      - id: CHK03
+        verifies: [types]
+        rule: every column has the type declared above
+      - id: CHK04
+        verifies: [Q01]
+        rule: in orders, order_id is never null and never repeated
+      - id: CHK05
+        verifies: [Q02]
+        rule: in order_lines, qty is greater than 0
+      - id: CHK06
+        verifies: [Q03]
+        rule: in order_lines, discount_pct is between 0 and 1
+      - id: CHK07
+        verifies: [R01]
+        rule: >
+          sum(order_count) in the result exactly equals the number of source
+          orders whose status is not cancelled, with a difference of 0
+      - id: CHK08
+        verifies: [M01]
+        rule: >
+          for each country and month, order_count equals count(distinct
+          orders.order_id) for non-cancelled orders in that country and month;
+          every order belongs to exactly one country and month
+      - id: CHK09
+        verifies: [M02]
+        rule: >
+          for each country and month, net_sales equals the sum of
+          order_lines.qty * order_lines.unit_price * (1 - order_lines.discount_pct)
+          for non-cancelled orders in that country and month, with a difference
+          of at most 0.01 per result row
+      - id: CHK10
+        verifies: [B01]
+        rule: net_sales is zero or more in every row
+      - id: CHK11
+        verifies: [B02]
+        rule: no order with status 'cancelled' contributes to net_sales or order_count
