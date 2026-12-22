@@ -2,25 +2,25 @@
 
 ## Identity
 
-- BELT name:
-- Owner (the person who built and runs this BELT):
-- Requester (who asked for it):
-- Domain:
+- BELT name: Monthly net sales by country
+- Owner (the person who built and runs this BELT): manuel.casas
+- Requester (who asked for it): Laura Méndez, Commercial Director
+- Domain: Commercial sales reporting
 - Technology profile: DuckDB, local
 - Status: training exercise
-- Last updated:
+- Last updated: 2026-12-22
 
 ## What it automates
 
-- Manual process replaced:
-- Who benefits:
-- When to use it:
+- Manual process replaced: Replaces manually pulling monthly sales numbers into a spreadsheet
+- Who benefits: Laura Méndez and the commercial team reviewing sales trends
+- When to use it: When reviewing net sales and order counts by country and month
 
 ## Inputs and outputs
 
-- Inputs required:
-- Output produced:
-- Prerequisites:
+- Inputs required: `orders`, `order_lines`, and `customers` in `inputs/sales.duckdb`
+- Output produced: `mart_net_sales`, with country, month, net_sales, and order_count
+- Prerequisites: The completed business requirement and the local DuckDB executable
 
 ## Where this BELT does not apply
 
@@ -41,14 +41,13 @@ write it.
 
 ## Quality and evidence
 
-- Checks passed:
-- Reference run:
-- Where it went wrong: one line per failure in the runs, and whether the fault was in
-  the requirement, the dev-spec, the SQL or the rules.
+- Checks passed: CHK01, CHK02, CHK03, CHK04, CHK05, CHK06, CHK07, CHK08, CHK09, CHK10
+- Reference run: `.runtime/runs/20261222_164255`
+- Where it went wrong: The sales-rep dimension in the original request could not be implemented because the source tables contain no sales-rep field; it was removed from the requirement (from run notes, confirm)
 
 ## Limitations
 
-- Known limitations:
+- Known limitations: Local-file data only; country and month dimensions only; no sales-rep dimension; no scheduling or production deployment
 - Maturity: training exercise, not for production
 
 ## Note

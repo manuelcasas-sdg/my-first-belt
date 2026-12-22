@@ -1,6 +1,3 @@
 # Local database and tooling artifacts
 *.duckdb
 *.exe
-
-# Runtime evidence
-.runtime/
