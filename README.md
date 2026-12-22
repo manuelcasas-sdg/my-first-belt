@@ -191,6 +191,7 @@ Order 1008 has five lines, one order with many lines:
 .\duckdb.exe inputs\sales.duckdb -c "SELECT order_id, line_number FROM order_lines WHERE order_id = 1008;"
 ```
 
+
 **Section 4, GIVEN.** What has to be protected. Here nothing: all the data is invented.
 
 **Sections 5.1 and 5.2, GIVEN.** Q (quality): the data arrives in good shape. R
